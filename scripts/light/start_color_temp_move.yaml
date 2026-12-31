@@ -1,1 +1,29 @@
+alias: Lampen – Farbtemperaturänderung starten
+fields:
+  light:
+    name: Lampe
+    description: Die Zigbee2MQTT-Lampe, deren Farbtemperatur geändert werden soll
+    required: true
+    selector:
+      entity:
+        domain: light
 
+  color_temp_rate:
+    name: Änderungsrate
+    description: Änderungsrate, mit der die Farbtemperatur verändert werden soll
+    required: true
+    default: 0
+    selector:
+      number:
+
+sequence:
+  - variables:
+      light_name: "{{ state_attr(light, 'friendly_name') }}"
+
+  - action: mqtt.publish
+    data:
+      topic: "zigbee2mqtt/{{ light_name }}/set"
+      payload: '{"color_temp_move": {{ color_temp_rate }} }'
+
+mode: parallel
+max: 10
