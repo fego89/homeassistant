@@ -27,5 +27,4 @@ start_color_temp_move:
         payload: '{"color_temp_move": {{ color_temp_rate }} }'
 
   mode: parallel
-  max: 10
-  
+  max: 99

@@ -19,4 +19,4 @@ stop_color_temp_move:
         payload: '{"color_temp_move": 0}'
 
   mode: parallel
-  max: 10
+  max: 99
