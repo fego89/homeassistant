@@ -1,21 +1,22 @@
-alias: Lampen – Farbtemperaturänderung stoppen
-fields:
-  light:
-    name: Lampe
-    description: Die Zigbee2MQTT-Lampe, deren Farbtemperaturänderung gestoppt werden soll
-    required: true
-    selector:
-      entity:
-        domain: light
+stop_color_temp_move:
+  alias: Lampen – Farbtemperaturänderung stoppen
+  fields:
+    light:
+      name: Lampe
+      description: Die Zigbee2MQTT-Lampe, deren Farbtemperaturänderung gestoppt werden soll
+      required: true
+      selector:
+        entity:
+          domain: light
 
-sequence:
-  - variables:
-      light_name: "{{ state_attr(light, 'friendly_name') }}"
+  sequence:
+    - variables:
+        light_name: "{{ state_attr(light, 'friendly_name') }}"
 
-  - action: mqtt.publish
-    data:
-      topic: "zigbee2mqtt/{{ light_name }}/set"
-      payload: '{"color_temp_move": 0}'
+    - action: mqtt.publish
+      data:
+        topic: "zigbee2mqtt/{{ light_name }}/set"
+        payload: '{"color_temp_move": 0}'
 
-mode: parallel
-max: 10
+  mode: parallel
+  max: 10
