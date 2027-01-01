@@ -36,6 +36,17 @@ color_temp_increment:
           step: 1
           unit_of_measurement: "%"
 
+    transition:
+      name: Übergangszeit
+      description: Dauer der Farbtemperaturänderung
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 0.1
+          unit_of_measurement: s
+
   sequence:
     - variables:
         min_kelvin: >
@@ -50,12 +61,14 @@ color_temp_increment:
     - action: light.turn_on
       target:
         entity_id: "{{ light_entity }}"
-      data:
-        color_temp_kelvin: >
-          {{ min(
+      data: >
+        {{ {
+          'color_temp_kelvin': min(
             max(
               current_kelvin + (delta if direction == 'cooler' else -delta),
               min_kelvin
             ),
             max_kelvin
-          ) }}
+          ),
+          'transition': transition | default(0) | float
+        } }}
