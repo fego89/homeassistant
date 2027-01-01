@@ -1,5 +1,8 @@
 start_brightness_move:
   #alias: Lampen – Helligkeitsänderung starten
+  mode: parallel
+  max: 99
+
   fields:
     light:
       name: Lampe
@@ -23,5 +26,3 @@ start_brightness_move:
       data:
         topic: zigbee2mqtt/{{ light_name }}/set
         payload: '{"brightness_move": {{ brightness_rate }} }'
-  mode: parallel
-  max: 99

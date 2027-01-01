@@ -1,5 +1,8 @@
 stop_color_temp_move:
   #alias: Lampen – Farbtemperaturänderung stoppen
+  mode: parallel
+  max: 99
+
   fields:
     light:
       name: Lampe
@@ -17,6 +20,3 @@ stop_color_temp_move:
       data:
         topic: "zigbee2mqtt/{{ light_name }}/set"
         payload: '{"color_temp_move": 0}'
-
-  mode: parallel
-  max: 99

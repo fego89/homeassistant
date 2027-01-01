@@ -1,5 +1,8 @@
 start_color_temp_move:
   #alias: Lampen – Farbtemperaturänderung starten
+  mode: parallel
+  max: 99
+
   fields:
     light:
       name: Lampe
@@ -25,6 +28,3 @@ start_color_temp_move:
       data:
         topic: "zigbee2mqtt/{{ light_name }}/set"
         payload: '{"color_temp_move": {{ color_temp_rate }} }'
-
-  mode: parallel
-  max: 99
