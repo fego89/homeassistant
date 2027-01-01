@@ -1,5 +1,5 @@
 stop_color_temp_move:
-  alias: Lampen – Farbtemperaturänderung stoppen
+  #alias: Lampen – Farbtemperaturänderung stoppen
   fields:
     light:
       name: Lampe

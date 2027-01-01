@@ -1,5 +1,5 @@
 start_color_temp_move:
-  alias: Lampen – Farbtemperaturänderung starten
+  #alias: Lampen – Farbtemperaturänderung starten
   fields:
     light:
       name: Lampe
