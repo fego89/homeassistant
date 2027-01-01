@@ -1,0 +1,20 @@
+stop_brightness_move:
+  #alias: Lampen – Helligkeitsänderung stoppen
+  fields:
+    light:
+      name: Lampe
+      description: Die Zigbee2MQTT-Lampe, dessen Helligkeit geändert werden soll
+      required: true
+      selector:
+        entity:
+          domain:
+            - light
+  sequence:
+    - variables:
+        light_name: '{{ state_attr(light, ''friendly_name'') }}'
+    - action: mqtt.publish
+      data:
+        topic: zigbee2mqtt/{{ light_name }}/set
+        payload: '{"brightness_move": 0 }'
+  mode: parallel
+  max: 99

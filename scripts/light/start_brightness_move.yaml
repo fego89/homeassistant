@@ -1,0 +1,27 @@
+start_brightness_move:
+  #alias: Lampen – Helligkeitsänderung starten
+  fields:
+    light:
+      name: Lampe
+      description: Die Zigbee2MQTT-Lampe, dessen Helligkeit geändert werden soll
+      required: true
+      selector:
+        entity:
+          domain:
+            - light
+    brightness_rate:
+      name: Änderungsrate
+      description: Änderungsrate mit der die Helligkeit sich ändern soll
+      required: true
+      default: 0
+      selector:
+        number: null
+  sequence:
+    - variables:
+        light_name: '{{ state_attr(light, ''friendly_name'') }}'
+    - action: mqtt.publish
+      data:
+        topic: zigbee2mqtt/{{ light_name }}/set
+        payload: '{"brightness_move": {{ brightness_rate }} }'
+  mode: parallel
+  max: 99
