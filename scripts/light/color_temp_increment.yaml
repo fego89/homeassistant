@@ -1,0 +1,61 @@
+color_temp_increment:
+  #alias: Licht - Farbtemperatur anpassen
+  mode: parallel
+  max: 99
+
+  fields:
+    light_entity:
+      name: Lampe
+      description: Zu steuernde Lampe
+      required: true
+      selector:
+        entity:
+          domain: light
+
+    direction:
+      name: Richtung
+      description: Wärmer oder kälter
+      required: true
+      default: warmer
+      selector:
+        select:
+          options:
+            - label: Wärmer
+              value: warmer
+            - label: Kälter
+              value: cooler
+
+    step_percent:
+      name: Schrittweite
+      description: Veränderung in Prozent des Kelvin-Bereichs
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+
+  sequence:
+    - variables:
+        min_kelvin: >
+          {{ state_attr(light_entity, 'min_color_temp_kelvin') | int }}
+        max_kelvin: >
+          {{ state_attr(light_entity, 'max_color_temp_kelvin') | int }}
+        current_kelvin: >
+          {{ state_attr(light_entity, 'color_temp_kelvin') | int(0) }}
+        delta: >
+          {{ (max_kelvin - min_kelvin) * (step_percent | float(10)) / 100 }}
+
+    - action: light.turn_on
+      target:
+        entity_id: "{{ light_entity }}"
+      data:
+        color_temp_kelvin: >
+          {{ min(
+            max(
+              current_kelvin + (delta if direction == 'cooler' else -delta),
+              min_kelvin
+            ),
+            max_kelvin
+          ) }}
